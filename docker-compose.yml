@@ -1,0 +1,56 @@
+
+services:
+  api:
+    build:
+      context: ./api
+    container_name: webhooks_api
+    env_file:
+      - ./api/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+      - receiver
+    restart: unless-stopped
+
+  receiver:
+    build:
+      context: ./receiver
+    container_name: webhooks_receiver
+    env_file:
+      - ./receiver/.env
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: webhooks_postgres
+    environment:
+      POSTGRES_USER: webhook
+      POSTGRES_PASSWORD: webhook
+      POSTGRES_DB: webhooks
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: webhooks_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  pg_data: {}
+  redis_data: {}
+
+networks:
+  default:
+    name: webhooks_net
+

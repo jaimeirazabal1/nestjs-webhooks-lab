@@ -1,0 +1,34 @@
+{
+  "project": "nestjs-webhooks-lab",
+  "description": "Laboratorio de webhooks con NestJS, Postgres, Redis y Docker. Incluye firma HMAC, colas Bull, reintentos y receptor simulado.",
+  "services": [
+    "api (NestJS)",
+    "receiver (Express)",
+    "postgres",
+    "redis"
+  ],
+  "repo_hygiene": {
+    "gitignore": [
+      "node_modules/",
+      "dist/",
+      "logs/",
+      ".env",
+      "*.log",
+      ".DS_Store"
+    ]
+  },
+  "tech": {
+    "backend": ["NestJS", "TypeORM", "Bull", "ioredis"],
+    "db": ["Postgres"],
+    "queue": ["Redis", "Bull"],
+    "container": ["Docker", "Docker Compose"]
+  },
+  "status": "API y receptor operativos. Ajustada transformación de queries y validación.",
+  "next_steps": [
+    "QA e2e documentado en README",
+    "Probar escenarios negativos y de intermitencia",
+    "Ajustes menores según feedback"
+  ]
+}
+
+
